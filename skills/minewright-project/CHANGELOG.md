@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.1.4)
+- because: user request (yellow size rows came from scripts and content that never enter the model's context)
+- files: scripts/budget.py
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 250, yellow 400, 199 KB today). Raw installed size, tracked repository size and the largest file under skills/, and the example add-ons are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
+
 ### C-20261205-1 · 2026-12-05 · Maintenance line no longer lists this skill as its own sibling (0.1.3)
 because: size budget review (SKILL.md 2,502 tokens against 2,500 green)
 files: SKILL.md (Maintenance). Now 2,497 tokens. The installed skills folder (270 KB against 256 green) stays yellow: the rest is the evergreen companions and eval files the checks require.
