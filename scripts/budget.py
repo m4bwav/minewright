@@ -1,6 +1,6 @@
 """Size budget for minewright. Run from the repository root: python scripts/budget.py [--json]
 
-The always-loaded footprint (every skill's description is read in every session) and the installed size must
+The always-loaded footprint (every skill's description is read in every session) and the markdown an agent may read must
 stay small enough that nobody thinks twice about installing the plugin. Exit 2 at red, 0 otherwise; a yellow
 is printed so the maintainer can be told. Tokens are estimated as bytes / 4.
 """
@@ -19,11 +19,50 @@ BUDGETS = [
     ("all descriptions tokens together (always loaded)", 1200, 1600),
     ("largest SKILL.md tokens (loaded on every use)", 2500, 3500),
     ("largest reference or script tokens (loaded on demand)", 5000, 6500),
-    # 256, not the 200 copied from roblox-agent (itself at 222): two 20 KB scripts, and the evergreen logs grow by design.
-    ("installed skills folder KB", 256, 400),
-    ("tracked repository KB outside examples/", 768, 2048),
-    ("example add-ons KB (not installed with the skills)", 1536, 3072),
+    # only on-demand reading counts; green is today's 199 KB plus headroom
+    ("readable markdown in skills/, KB (evals and fixtures excluded)", 250, 400),
 ]
+
+
+# Size rule (2026-12-05): only text an agent reads counts against the budget. Raw installed size, tracked repository
+# size and script size are info rows: printed, never yellow, red only past a ceiling that signals an accident.
+READABLE = {".md", ".markdown", ".txt"}
+NOT_LOADED = {"evals", "fixtures", "__pycache__"}
+CEIL_INSTALLED_KB, CEIL_REPO_KB, CEIL_FILE_KB = 5 * 1024, 20 * 1024, 1024
+
+
+def skill_files(skills):
+    return [p for p in skills.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+
+
+def readable_kb(skills):
+    """KB of markdown and kb text under skills/ that an agent may read; evals and fixtures excluded."""
+    return sum(p.stat().st_size for p in skill_files(skills) if p.suffix.lower() in READABLE
+               and not NOT_LOADED & set(p.relative_to(skills).parts)) // 1024
+
+
+def tracked_kb(root, fallback):
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True).stdout.split(b"\0")
+        return sum((root / t.decode()).stat().st_size for t in out if t and (root / t.decode()).exists()) // 1024
+    except (OSError, subprocess.CalledProcessError):
+        return fallback
+
+
+def info_row(label, value, ceiling, where=""):
+    """A row that is printed but never yellow (green and yellow both show the ceiling); red only above it."""
+    return {"measure": label, "value": value, "green": ceiling, "yellow": ceiling,
+            "status": "red" if value > ceiling else "info", "worst": where}
+
+
+def size_info_rows(root, skills):
+    files = skill_files(skills)
+    big = max(files, key=lambda p: p.stat().st_size)
+    inst = sum(p.stat().st_size for p in files) // 1024
+    return [info_row("installed skills folder KB (info: scripts run, not read)", inst, CEIL_INSTALLED_KB),
+            info_row("tracked repository KB (info)", tracked_kb(root, inst), CEIL_REPO_KB),
+            info_row("largest file under skills/ KB (info)", big.stat().st_size // 1024, CEIL_FILE_KB,
+                     big.relative_to(skills).as_posix())]
 
 
 def measure():
@@ -35,25 +74,23 @@ def measure():
         skill_tokens.append((len(text.encode("utf-8")) // 4, sk.parent.name))
         for f in list(sk.parent.glob("references/*")) + list(sk.parent.glob("scripts/*.py")):
             extra.append((f.stat().st_size // 4, "%s/%s" % (sk.parent.name, f.name)))
-    files = [p for p in SKILLS.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
-    folder_kb = (sum(p.stat().st_size for p in files) // 1024, "")
     try:
-        tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.split(b"\0")
-        sizes = [(t.decode(), (ROOT / t.decode()).stat().st_size) for t in tracked if t and (ROOT / t.decode()).exists()]
-        repo_kb = sum(s for n, s in sizes if not n.startswith("examples/")) // 1024
-        example_kb = sum(s for n, s in sizes if n.startswith("examples/")) // 1024
+        tracked = subprocess.run(["git", "ls-files", "-z", "examples"], cwd=ROOT, capture_output=True, check=True).stdout.split(b"\0")
+        example_kb = sum((ROOT / t.decode()).stat().st_size for t in tracked if t and (ROOT / t.decode()).exists()) // 1024
     except (OSError, subprocess.CalledProcessError):
-        repo_kb, example_kb = folder_kb[0], 0
+        example_kb = 0
     total_desc_tokens = sum(d for d, _ in descs) // 4
-    return [max(descs), (total_desc_tokens, "%d skills" % len(descs)), max(skill_tokens),
-            max(extra) if extra else (0, ""), folder_kb, (repo_kb, ""), (example_kb, "")]
+    return ([max(descs), (total_desc_tokens, "%d skills" % len(descs)), max(skill_tokens),
+            max(extra) if extra else (0, ""), (readable_kb(SKILLS), "")], [info_row("example add-ons KB (info: not installed with the skills)", example_kb, CEIL_REPO_KB)])
 
 
 def main():
     rows = []
-    for (label, g, y), (v, where) in zip(BUDGETS, measure()):
+    measured, extra_info = measure()
+    for (label, g, y), (v, where) in zip(BUDGETS, measured):
         status = "green" if v <= g else ("yellow" if v <= y else "red")
         rows.append({"measure": label, "value": v, "green": g, "yellow": y, "status": status, "worst": where})
+    rows += size_info_rows(ROOT, SKILLS) + extra_info
     overall = "red" if any(r["status"] == "red" for r in rows) else ("yellow" if any(r["status"] == "yellow" for r in rows) else "green")
     if "--json" in sys.argv:
         print(json.dumps({"overall": overall, "rows": rows}, indent=2))
