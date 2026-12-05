@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261205-1 · 2026-12-05 · Maintenance line no longer lists this skill as its own sibling (0.1.3)
+because: size budget review (SKILL.md 2,502 tokens against 2,500 green)
+files: SKILL.md (Maintenance). Now 2,497 tokens. The installed skills folder (270 KB against 256 green) stays yellow: the rest is the evergreen companions and eval files the checks require.
+
 ### C-20261103-1 · 2026-11-03 · min_engine_version 1.26.60
 because: user request; Mojang/bedrock-samples behavior_pack manifest now uses [1, 26, 60] (follow-up to R-20261103-1)
 files: SKILL.md (Step 2 manifest example and its notes)
