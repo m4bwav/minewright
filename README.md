@@ -57,6 +57,8 @@ rules for that case.
 The skills install nothing on their own. Node packages, Mojang's Creator Tools, Bedrock Dedicated Server
 (which comes under the Minecraft EULA) and any Windows network exemption are left to you to approve.
 
+New to this? Start with [Getting started](https://github.com/m4bwav/minewright/wiki/Getting-Started). The scripts need [Python 3.9 or later](https://github.com/m4bwav/minewright/wiki/Install-Python), and an add-on build needs [Node 24](https://github.com/m4bwav/minewright/wiki/Install-Node); [Troubleshooting](https://github.com/m4bwav/minewright/wiki/Troubleshooting) covers the usual setup errors.
+
 **Claude Code**, as a plugin:
 
     /plugin marketplace add m4bwav/minewright
