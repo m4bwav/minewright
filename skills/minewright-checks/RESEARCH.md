@@ -48,6 +48,13 @@ Best sources: Mojang's repositories and npm. Noisy: forum threads quoting old fo
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-1 · 2026-12-18 · Tooling: Creator Tools 0.22 and 0.23 (mct upgrade, grouped commands only, validate output split)
+- Summary: @minecraft/creator-tools 0.22.0 (2026-12-04) adds `mct upgrade` and the `upgrade-content` skill (raises engine, format and script module versions on a copy, with a report), groups `mct validate` findings by file and severity, sends errors to stderr and warnings to stdout (`--json` unchanged), and matches forbidden files on whole path segments as warnings; new agent skills `add-script`, `override-vanilla`, `particles`, `preview-content`. 0.23.0 to 0.23.1 (2026-12-07 to 12-09) remove the one-word render and export commands, require a passcode for MCP over HTTP, and cut false results for subpacks and script-used textures. mw_check.py reads `--json` from stdout plus stderr, so it is unaffected; the `--mct-npx` pin stays at 0.20.0 until a run on 0.23.1 is checked (fewer false results may shrink the noise list). Blockception schemas: no release since 2025-05. Practice: nothing new. Testing: nothing new.
+- Track: tooling, subject
+- Sources: https://github.com/Mojang/minecraft-creator-tools/pull/168, https://github.com/Mojang/minecraft-creator-tools/pull/169, https://www.npmjs.com/package/@minecraft/creator-tools
+- Magnitude: 0.3
+- Applied: C-20261218-1
+
 ### R-20261115-1 · 2026-11-15 · Quiet
 - Summary: @minecraft/creator-tools 0.21.0 still latest (seen 2026-11-08 in minewright-project); Blockception schemas latest release still v1.21.73-0. Practice, testing: nothing new.
 - Track: tooling. Sources: https://registry.npmjs.org/@minecraft/creator-tools, https://github.com/Blockception/Minecraft-bedrock-json-schemas/releases
