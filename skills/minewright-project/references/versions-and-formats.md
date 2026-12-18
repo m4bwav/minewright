@@ -1,4 +1,4 @@
-# Versions and formats that work together (checked 2026-10-27)
+# Versions and formats that work together (checked 2026-10-27; game pins raised 2026-12-18)
 
 Read this when creating `package.json`, raising a `format_version`, or when a lint, build or entity breaks after an update. Every line was verified on the date given in [RESEARCH.md](../RESEARCH.md); re-check before relying on it.
 
@@ -6,8 +6,8 @@ Read this when creating `package.json`, raising a `format_version`, or when a li
 
 | Package | Pin | Why this one |
 |---|---|---|
-| `@minecraft/server` | 2.11.0 | must equal the manifest's module version |
-| `@minecraft/vanilla-data` | 1.26.60 | ids for the current game |
+| `@minecraft/server` | 2.12.0 | must equal the manifest's module version |
+| `@minecraft/vanilla-data` | 1.26.70 | ids for the current game |
 | `typescript` | 5.9.3 | npm `latest` is 7.0.2, but `typescript-eslint` 8.72.1 allows only `<6.1.0` (peer range), and `eslint-plugin-minecraft-linting` 2.0.13 depends on `typescript ^5.6.0` |
 | `eslint`, `@eslint/js` | 9.39.5 | the Minecraft lint plugin depends on `eslint ^9.17.0` (npm `latest` is 10.13.0); npm marks eslint 9 deprecated, which is expected |
 | `typescript-eslint` | 8.72.1 | flat config with type-aware rules |

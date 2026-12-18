@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Pins raised to 1.26.70 (server 2.12.0, server-ui 2.4.0)
+- because: R-20261218-1
+- files: SKILL.md (manifest example, version notes, npm install line, Windows install), references/versions-and-formats.md (npm table)
+Manifest example, min_engine_version, npm install line and reference table moved to 1.26.70; MCPE-227874 noted as fixed in 1.26.70.
+
 ### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.1.4)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
