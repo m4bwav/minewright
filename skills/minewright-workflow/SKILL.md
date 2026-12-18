@@ -29,7 +29,7 @@ The Script API gets a new minor version with each game release, and models still
 - Microsoft Learn reference: `https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server?view=minecraft-bedrock-stable` (the `view=minecraft-bedrock-stable` moniker shows only stable members). Class pages follow the same path, for example `.../minecraft/server/entity`.
 - Versions: `https://registry.npmjs.org/-/package/@minecraft/server/dist-tags` (`latest` is the stable one). The Learn changelog can lag npm by a day.
 - Vanilla ids: the `@minecraft/vanilla-data` package, and `Mojang/bedrock-samples` for JSON examples.
-- Mojang's Creator Tools (`@minecraft/creator-tools`, CLI `mct`) ships an MCP server and its own skills for creating mobs, items and blocks and for validation. If the user has it, use its `create-*` skills for content scaffolding; this suite covers design, build, checks, live tests and HUD around it.
+- Mojang's Creator Tools (`@minecraft/creator-tools`, CLI `mct`) ships an MCP server and its own skills for creating mobs, items and blocks and for validation. If the user has it, use its `create-*` skills for content scaffolding and `mct upgrade` (MCP tool `upgradeContent`, 0.22.0+) to raise an add-on to a newer Minecraft version on a copy with a report; `mct serve` needs a passcode on `/mcp` since 0.23.0; this suite covers design, build, checks, live tests and HUD around it.
 
 Name the page in the reply. If a page cannot be reached, say the API is unverified rather than guessing.
 

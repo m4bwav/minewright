@@ -51,6 +51,11 @@ Best sources: the download links API, the zip's own release-notes.txt, Microsoft
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-1 · 2026-12-18 · Subject and tooling: BDS 1.26.71.1 current; Creator Tools 0.22-0.23 add `mct upgrade` and a passcode on `mct serve`
+- Summary: the download links API now serves BDS 1.26.71.1 (preview 1.27.0.22); bds_run.py's default stays 1.26.60.6, the build every quoted console line was verified on, until a run on 1.26.71.1 re-checks them. Creator Tools v0.22.0 (2026-12-04) added `mct upgrade` (raises engine, format and script module versions on a copy, writes a report) and an `upgradeContent` MCP tool; v0.23.0 (2026-12-07) needs a passcode on `/mcp` for `mct serve` and removed the one-word render/export commands. No Script API or server section was readable in the 26.70 notes (minecraft.net timed out). Practice: nothing new (queries without "minecraft" return Amazon Bedrock noise). Testing: nothing new; re-run the fixture on 1.26.71.1 next.
+- Track: subject, tooling. Sources: https://net-secondary.web.minecraft-services.net/api/v1.0/download/links, https://github.com/Mojang/minecraft-creator-tools/releases
+- magnitude 0.3 · applied: C-20261218-1
+
 ### R-20261027-6 · 2026-10-27 · Subject: how a rejected entity component shows on the console
 - summary: Fixture copies with minecraft:pushable produced two lines at format_version 1.26.10 and 1.26.50 and none at 1.26.0: `[ERROR] [Log] mwtest | actor_definitions | ... | fixture:dummy | minecraft:entity |  -> components -> minecraft:pushable: this component was found in the input, but is not present in the Schema` and `[ERROR] [Actor] ... ERROR: Entity 'fixture:dummy' failed to load from JSON: parse errors occurred: ...`. bds_run.py counts both. Applied to Step 3.
 - track: subject
