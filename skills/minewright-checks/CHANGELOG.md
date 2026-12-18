@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Point to mct upgrade for version findings
+- because: R-20261218-1
+- files: SKILL.md (bullet on Mojang's debug-addon skill), RESEARCH.md
+- One sentence offering Creator Tools' `mct upgrade` when the findings are old format or module versions.
+
 ### C-20261027-4 · 2026-10-27 · outcome-1 rewritten as a run-the-checks case
 - because: T-20261027-3, L-006
 - files: evals/evals.json (outcome-1), scripts/mw_check.py (docstring lists every skipped folder)
