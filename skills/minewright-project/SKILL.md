@@ -32,30 +32,30 @@ Behavior pack `manifest.json` (current numbers checked 2026-10-27; re-check befo
 {
   "format_version": 2,
   "header": { "name": "pack.name", "description": "pack.description", "uuid": "<new>",
-              "version": [1, 0, 0], "min_engine_version": [1, 26, 60] },
+              "version": [1, 0, 0], "min_engine_version": [1, 26, 70] },
   "modules": [
     { "type": "data", "uuid": "<new>", "version": [1, 0, 0] },
     { "type": "script", "language": "javascript", "uuid": "<new>", "version": [1, 0, 0], "entry": "scripts/main.js" }
   ],
   "dependencies": [
     { "uuid": "<resource pack header uuid>", "version": [1, 0, 0] },
-    { "module_name": "@minecraft/server", "version": "2.11.0" },
-    { "module_name": "@minecraft/server-ui", "version": "2.3.0" }
+    { "module_name": "@minecraft/server", "version": "2.12.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.4.0" }
   ]
 }
 ```
 
 - Every UUID is new (`python -c "import uuid; print(uuid.uuid4())"`) and used once: a UUID shared by two packs or modules can stop one of them loading.
 - Resource pack: one `resources` module, and a dependency on the behavior pack header UUID so they travel together.
-- `min_engine_version` `[1, 26, 60]` is what Mojang's own samples (`Mojang/bedrock-samples` behavior_pack manifest) use today. Do not set it above the oldest game version your players have.
-- Module versions are plain strings. Bedrock Dedicated Server 1.26.60.6 accepts `@minecraft/server` 0.1.0, 1.19.0, 2.11.0, 2.12.0-beta and 3.0.0-alpha, and `@minecraft/server-ui` 0.1.0, 1.3.0, 2.3.0, 2.4.0-beta and 3.0.0-alpha (listed in its error when asked for a version it lacks). Use the stable one; `-beta` needs the Beta APIs experiment (minewright-workflow Step 3).
+- `min_engine_version` `[1, 26, 70]` is what Mojang's own samples (`Mojang/bedrock-samples` behavior_pack manifest) use today. Do not set it above the oldest game version your players have.
+- Module versions are plain strings. Bedrock Dedicated Server 1.26.60.6 accepts `@minecraft/server` 0.1.0, 1.19.0, 2.11.0, 2.12.0-beta and 3.0.0-alpha, and `@minecraft/server-ui` 0.1.0, 1.3.0, 2.3.0, 2.4.0-beta and 3.0.0-alpha (listed in its error when asked for a version it lacks). Since 1.26.70 (2026-12-08) npm `latest` is `@minecraft/server` 2.12.0 and `@minecraft/server-ui` 2.4.0, the stable pair to use with 1.26.70 servers (not yet confirmed against a 1.26.70 BDS error list); keep 2.11.0/2.3.0 for players still on 1.26.60. Use the stable one; `-beta` needs the Beta APIs experiment (minewright-workflow Step 3).
 - Bump `header.version` on every release you hand out, or a device that already has that version may keep its cached copy.
 
 Entity and resource file `format_version`s: copy component names from a `Mojang/bedrock-samples` file at the same `format_version`, never from memory or an older tutorial. Behavior entities at 1.26.10 and later no longer accept `minecraft:pushable` (use `minecraft:pushable_by_entity: {}` and `minecraft:pushable_by_block: {}`, or neither); Bedrock Dedicated Server refuses the whole entity, and the game shows no error. Do not raise a `format_version` because Creator Tools recommends it without rerunning minewright-checks (its `components` check) and the server self-test. Vanilla resource files still use old versions (client entities 1.10.0, render controllers, animations and geometry 1.8.0), so there is no need to raise those. Details: [references/versions-and-formats.md](references/versions-and-formats.md).
 
 ## Step 3: TypeScript build
 
-The npm types must match the manifest: `npm i -E @minecraft/server@2.11.0 @minecraft/server-ui@2.3.0`, plus pinned dev dependencies. The newest TypeScript (7.x) and ESLint (10.x) break the Minecraft lint plugin, so pin the set in [references/versions-and-formats.md](references/versions-and-formats.md) (TypeScript 5.9.3, ESLint 9.39.5). Minimal scripts:
+The npm types must match the manifest: `npm i -E @minecraft/server@2.12.0 @minecraft/server-ui@2.4.0`, plus pinned dev dependencies. The newest TypeScript (7.x) and ESLint (10.x) break the Minecraft lint plugin, so pin the set in [references/versions-and-formats.md](references/versions-and-formats.md) (TypeScript 5.9.3, ESLint 9.39.5). Minimal scripts:
 
 ```json
 "scripts": {
@@ -79,7 +79,7 @@ An `.mcaddon` is a zip holding the pack folders at its root (`behavior_pack/`, `
 
 ## Step 5: install, per platform
 
-- Windows (current GDK build): the game folder moved to `%appdata%\Minecraft Bedrock\users\shared\games\com.mojang` (Preview: `Minecraft Bedrock Preview`). The old `...\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang` is legacy. Double-clicking an `.mcaddon` imports it, but only when Minecraft is fully closed: with the game running the import silently fails (bug MCPE-227874, fix slated for Preview 1.26.70.20). Or copy the pack folders into `development_behavior_packs` and `development_resource_packs`, which reload each time the game starts.
+- Windows (current GDK build): the game folder moved to `%appdata%\Minecraft Bedrock\users\shared\games\com.mojang` (Preview: `Minecraft Bedrock Preview`). The old `...\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang` is legacy. Double-clicking an `.mcaddon` imports it, but only when Minecraft is fully closed: with the game running the import silently failed (bug MCPE-227874, resolved Fixed; the fix shipped with 1.26.70, so older builds still need the game closed). Or copy the pack folders into `development_behavior_packs` and `development_resource_packs`, which reload each time the game starts.
 - iPhone and iPad: open the file from Files or a share sheet, choose Minecraft, and wait for the import notification.
 - Android: open the downloaded file from the Files app and choose Minecraft. Android 12 and later hide `Android/data/com.mojang.minecraftpe` from most file managers, so import, not copy.
 - Xbox, PlayStation and Switch cannot import files. Build the world with the add-on active on Windows or a phone, upload it to a Realm, and open the Realm on the console. Experimental features do not work on Realms gameplay servers.

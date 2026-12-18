@@ -51,6 +51,10 @@ Best sources: Mojang/bedrock-samples, wiki.bedrock.dev, Microsoft Learn. Noisy: 
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-1 · 2026-12-18 · Quiet: hud_screen.json unchanged in 1.26.70
+- Summary: 1.26.70 stable (bedrock-samples v1.26.70.3, 12-08) and 1.27.0 preview.22; resource_pack/ui/hud_screen.json last changed in v1.26.60.5, so the JSON UI HUD notes hold. No Ore UI announcement found for 1.26.70. Tooling: nothing new. Practice: not searched. Testing: nothing new.
+- Track: subject · Sources: https://github.com/Mojang/bedrock-samples/commits/main/resource_pack/ui/hud_screen.json · Magnitude: 0.05 · Applied: none
+
 ### R-20261120-1 · 2026-11-20 · Quiet (thin pass)
 - Summary: new Bedrock preview 1.26.70.26 (npm @minecraft/server rc 2.12.0-rc.1.26.70-preview.26) and a 1.26.66 beta tag; no HUD-relevant change found. hud_screen.json commits and server-ui not checked this pass; tooling, practice, testing not searched (unknown, not quiet).
 - Track: subject · Sources: https://registry.npmjs.org/@minecraft/server · Magnitude: 0.05 · Applied: none
