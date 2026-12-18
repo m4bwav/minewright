@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Note the current BDS build next to the verified default
+- because: R-20261218-1
+- files: SKILL.md (Step 1 download paragraph)
+- Says the current release is 1.26.71.1 (2026-12-18) and that the default stays on the verified 1.26.60.6 until the fixture is re-run.
+
 ### C-20261027-4 · 2026-10-27 · Description: not Java Edition, in the first line
 - because: T-20261027-2, T-20261027-3, L-008
 - files: SKILL.md (description), evals/evals.json (baselines)

@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Point to `mct upgrade` for version bumps
+- because: R-20261218-1
+- files: SKILL.md (Creator Tools bullet)
+- The Creator Tools bullet names `mct upgrade` / `upgradeContent` as the way to raise an add-on to a newer Minecraft version, and that `mct serve` needs a passcode since 0.23.0.
+
 ### C-20261106-1 · 2026-11-06 · Sfxwright, when installed
 - because: user request
 - files: SKILL.md (sfxwright note)

@@ -56,6 +56,11 @@ Best sources: npm registry JSON, Microsoft Learn with `view=minecraft-bedrock-st
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-1 · 2026-12-18 · Subject and tooling: @minecraft/server 2.12.0 stable; Creator Tools `mct upgrade`
+- Summary: npm dist-tags: @minecraft/server latest 2.12.0 (rc 2.13.0 on 1.27.0-preview.22, beta 2.13.0 on 1.26.71), @minecraft/server-ui latest 2.4.0, server-gametest still beta only (answers part of the gametest question: no stable line). Version numbers live in minewright-project, so nothing here changes. Creator Tools v0.22.0 added `mct upgrade` and an `upgradeContent` MCP tool that raise an add-on's engine, format and script module versions on a copy with a report; worth pointing to for version bumps. v0.23.0 requires a passcode for `mct serve` /mcp. Practice and testing: nothing new.
+- Track: subject, tooling. Sources: https://registry.npmjs.org/-/package/@minecraft/server/dist-tags, https://github.com/Mojang/minecraft-creator-tools/releases
+- magnitude 0.3 · applied: C-20261218-1
+
 ### R-20261115-1 · 2026-11-15 · Quiet
 - Summary: @minecraft/server stable 2.11.0 (Sept 2026 notes: Dimension.playSound isBroadcast); 2.12.0 is rc and 2.13.0 beta on 1.26.70-preview.24; no new stable release since. Tooling, practice, testing: nothing new.
 - Track: subject. Sources: https://registry.npmjs.org/@minecraft/server, https://feedback.minecraft.net/hc/en-us/articles/48740748263565/
