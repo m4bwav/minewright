@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "skills" / "minewright-checks" / "scripts" / "mw_check.py"
 BDS = ROOT / "skills" / "minewright-server" / "scripts" / "bds_run.py"
 FIXTURE = ROOT / "tests" / "fixtures" / "addon"
-BDS_VERSION = "1.26.60.6"
+BDS_VERSION = "1.26.71.1"
 
 FAKE_SERVER = r'''
 import sys
@@ -138,7 +138,7 @@ class CheckTests(unittest.TestCase):
             shutil.copytree(FIXTURE, p)
             (p / "resource_pack" / "entity" / "dummy.entity.json").unlink()
             bp = p / "behavior_pack" / "manifest.json"
-            bp.write_text(bp.read_text(encoding="utf-8").replace('"2.11.0"', '"2.12.0-beta"'), encoding="utf-8")
+            bp.write_text(bp.read_text(encoding="utf-8").replace('"2.12.0"', '"2.13.0-beta"'), encoding="utf-8")
             code, out, raw = run(CHECK, p, "--only", "manifest,identifiers")
         self.assertEqual(code, 1, raw)
         self.assertIn("no client entity", " ".join(out["checks"]["identifiers"]["errors"]))

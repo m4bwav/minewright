@@ -12,10 +12,10 @@
   "protocol": "plugin",
   "source": null,
   "topic": "Checking a Bedrock add-on without the game: JSON, manifests, identifiers, TypeScript, ESLint, Creator Tools validate, unit tests in one JSON report",
-  "tier": "moderate",
-  "interval_days": 14,
+  "tier": "fast",
+  "interval_days": 3,
   "last_checked": "2026-12-18",
-  "next_due": "2027-01-01",
+  "next_due": "2026-12-21",
   "verify_at_use": false,
   "volatile_claims": [
     "@minecraft/creator-tools 0.20.0 and its validate flags (-i, --json, --force, -o)",
@@ -26,7 +26,7 @@
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 1,
+    "pinned_min": 0,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -54,12 +54,17 @@
       "m": 0.3,
       "interval_after": 14,
       "note": "Creator Tools 0.22/0.23: mct upgrade pointed, pin held at 0.20.0; cost: searches 0 · fetches 3 · tool calls 4"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": 3
     }
   ],
   "counts": {
     "learnings": 6,
     "changes": 3,
-    "research": 8,
+    "research": 9,
     "tests": 4
   },
   "consolidate_every": 25,

@@ -19,7 +19,7 @@ BDS ships for Windows and Linux (x64) only; on macOS use a Linux VM or container
 python <this skill>/scripts/bds_run.py <project> --download --cmd "scriptevent <ns>:selftest"
 ```
 
-It goes to `%LOCALAPPDATA%\minewright\bds\<version>` or `~/.cache/minewright/bds/<version>` (default version 1.26.60.6, the build the lines below were verified on; the current release was 1.26.71.1 on 2026-12-18; `--version` for another). Without `--download` and without a cached copy, the script stops with exit 2 and downloads nothing. `--bds-dir` uses a BDS folder the user already has.
+It goes to `%LOCALAPPDATA%\minewright\bds\<version>` or `~/.cache/minewright/bds/<version>` (default version 1.26.71.1, where the fixture and the example's 11 self-test markers passed on 2026-12-18; the lines below were first verified on 1.26.60.6; `--version` for another). Without `--download` and without a cached copy, the script stops with exit 2 and downloads nothing. `--bds-dir` uses a BDS folder the user already has.
 
 ## Step 2: run the self-test
 

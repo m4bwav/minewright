@@ -31,7 +31,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DEFAULT_VERSION = "1.26.60.6"
+DEFAULT_VERSION = "1.26.71.1"
 URL = "https://www.minecraft.net/bedrockdedicatedserver/bin-{plat}/bedrock-server-{ver}.zip"
 MARK = re.compile(r"\[MWTEST\]\s+(PASS|FAIL|DONE)(?:\s+(\S+))?(?:\s+(.*))?")
 STARTED = re.compile(r"Server started", re.I)
