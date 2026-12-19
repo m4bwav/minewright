@@ -52,6 +52,10 @@ Best sources: npm registry, Mojang GitHub, Microsoft Learn, mojira.dev for bugs.
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-2 · 2026-12-18 · Verified: BDS 1.26.71.1, @minecraft/server 2.12.0, Creator Tools 0.23.1
+- Summary: On Windows, `bds_run.py tests/fixtures/addon --version 1.26.71.1 --download` with the fixture on `@minecraft/server` 2.12.0 started in 5.3 s and `scriptevent fixture:selftest` returned PASS; the example (given-jar, rebuilt on 2.12.0) passed all 11 `[MWTEST]` markers with no script errors. `mw_check.py examples/given-jar --mct-npx` on `@minecraft/creator-tools@0.23.1` exited 0 with 0 errors; the COMJSON uv_anim false positive of 0.20.0 is gone, FORMATVER and UNLINK noise remain. Pins moved: BDS default 1.26.71.1, mct 0.23.1, fixtures and example 2.12.0.
+- Sources: local runs 2026-12-18 (this entry); https://www.minecraft.net/en-us/download/server/bedrock
+
 ### R-20261218-1 · 2026-12-18 · 1.26.70 stable: server 2.12.0, server-ui 2.4.0; MCPE-227874 fixed
 - Summary: npm latest is now @minecraft/server 2.12.0, server-ui 2.4.0, vanilla-data 1.26.70 (bedrock-samples tag v1.26.70.3, 2026-12-08; its behavior manifest uses min_engine_version [1,26,70]). rc/beta moved to 2.13.0 / 2.5.0 on 1.27.0 preview.22. MCPE-227874 resolved Fixed. creator-tools 0.23.1 (was 0.21.0); core-build-tasks 5.7.1 unchanged. Not verified against a 1.26.70 BDS module-version error list; repo fixtures and examples still pin 2.11.0 (they still load on 1.26.70). Practice, testing: not searched.
 - Track: subject, tooling · Sources: https://registry.npmjs.org/@minecraft/server, https://registry.npmjs.org/@minecraft/server-ui, https://github.com/Mojang/bedrock-samples/releases, https://mojira.dev/MCPE-227874 · Magnitude: 0.5 · Applied: C-20261218-1

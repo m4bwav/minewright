@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-MCT_PKG = "@minecraft/creator-tools@0.20.0"
+MCT_PKG = "@minecraft/creator-tools@0.23.1"
 # mct findings that are not problems (generator, regex over the line, why), seen 2026-10-27 on 0.20.0.
 MCT_NOISE = [("COMJSON", r"uv_anim\W.*missing", "vanilla render controllers omit uv_anim"),
              ("FORMATVER", r"Entity type resource version", "vanilla client entities still use 1.8.0 or 1.10.0"),

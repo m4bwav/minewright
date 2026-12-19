@@ -48,6 +48,10 @@ Best sources: Mojang's repositories and npm. Noisy: forum threads quoting old fo
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-2 · 2026-12-18 · Verified: BDS 1.26.71.1, @minecraft/server 2.12.0, Creator Tools 0.23.1
+- Summary: On Windows, `bds_run.py tests/fixtures/addon --version 1.26.71.1 --download` with the fixture on `@minecraft/server` 2.12.0 started in 5.3 s and `scriptevent fixture:selftest` returned PASS; the example (given-jar, rebuilt on 2.12.0) passed all 11 `[MWTEST]` markers with no script errors. `mw_check.py examples/given-jar --mct-npx` on `@minecraft/creator-tools@0.23.1` exited 0 with 0 errors; the COMJSON uv_anim false positive of 0.20.0 is gone, FORMATVER and UNLINK noise remain. Pins moved: BDS default 1.26.71.1, mct 0.23.1, fixtures and example 2.12.0.
+- Sources: local runs 2026-12-18 (this entry); https://www.minecraft.net/en-us/download/server/bedrock
+
 ### R-20261218-1 · 2026-12-18 · Tooling: Creator Tools 0.22 and 0.23 (mct upgrade, grouped commands only, validate output split)
 - Summary: @minecraft/creator-tools 0.22.0 (2026-12-04) adds `mct upgrade` and the `upgrade-content` skill (raises engine, format and script module versions on a copy, with a report), groups `mct validate` findings by file and severity, sends errors to stderr and warnings to stdout (`--json` unchanged), and matches forbidden files on whole path segments as warnings; new agent skills `add-script`, `override-vanilla`, `particles`, `preview-content`. 0.23.0 to 0.23.1 (2026-12-07 to 12-09) remove the one-word render and export commands, require a passcode for MCP over HTTP, and cut false results for subpacks and script-used textures. mw_check.py reads `--json` from stdout plus stderr, so it is unaffected; the `--mct-npx` pin stays at 0.20.0 until a run on 0.23.1 is checked (fewer false results may shrink the noise list). Blockception schemas: no release since 2025-05. Practice: nothing new. Testing: nothing new.
 - Track: tooling, subject

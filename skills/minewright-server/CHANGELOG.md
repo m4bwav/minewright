@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-2 · 2026-12-18 · Pins moved after a green fixture run (0.2.0)
+- because: R-20261218-2; owner answer "mc-pins: test and bump if green"
+- files: scripts/bds_run.py (DEFAULT_VERSION), SKILL.md Step 1
+- Default BDS 1.26.71.1, Creator Tools 0.23.1, fixtures and example on @minecraft/server 2.12.0.
+
 ### C-20261218-1 · 2026-12-18 · Note the current BDS build next to the verified default
 - because: R-20261218-1
 - files: SKILL.md (Step 1 download paragraph)
