@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-2 · 2026-12-21 · The skill loads for forms that change while open
+- because: T-20261221-1
+- files: SKILL.md (description), evals/evals.json (trigger-3, outcome-live-form)
+- Step 5 already had the right answer, but the description did not say so, and the skill stayed unloaded. The description now names forms that change while open and `CustomForm`; string-to-number conversion left it to make room (the body still covers it).
+
 ### C-20261221-1 · 2026-12-21 · Step 5 covers the data-driven forms
 - because: R-20261221-1
 - files: SKILL.md (Step 5: forms and menus), RESEARCH.md (Current understanding, Search plan), evergreen.json (volatile claim)
