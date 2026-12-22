@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-2 · 2026-12-22 · A test case looks into the script file
+- because: maintenance; evergreen 1.20.3 names check keys that no test runner reads
+- files: evals/evals.json (action-1)
+- The case now reads the add-on's script for the `setActionBar` or `setTitle` call. Before, that half stood in a sentence that nothing evaluated.
+
 ### C-20261222-1 · 2026-12-22 · Checked after each game release
 - because: R-20261222-1
 - files: SKILL.md (JSON UI: the HUD file is the same in 1.26.60 and 1.26.70), evergreen.json (tier `fast` to `moderate`, due 2027-01-20), RESEARCH.md (topic line)
