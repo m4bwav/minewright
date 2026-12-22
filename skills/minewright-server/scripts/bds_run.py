@@ -38,6 +38,7 @@ STARTED = re.compile(r"Server started", re.I)
 # Script and pack problems BDS prints on the console (content log with console output on).
 ERROR = re.compile(r"\[(?:Scripting|Scripts?)\].*(?:error|exception|uncaught)|\bERROR\]|Plugin.*(?:error|failed)"
                    r"|failed to load|is not a valid|No pack found|unable to", re.I)
+VERSION = re.compile(r"\d+\.\d+\.\d+(?:-[\w.]+)?$")
 SKIP_DIRS = {".git", "node_modules", "dist", "__pycache__", ".bds"}
 TAIL = 60
 
@@ -229,7 +230,7 @@ def run_server(cmd, cwd, commands, expect, start_timeout, wait, env, log=None):
         return res, tail
     q = queue.Queue()
     threading.Thread(target=reader, args=(proc.stdout, q), daemon=True).start()
-    state = {"done": False, "eof": False}
+    state = {"done": False, "eof": False, "sep": None}
     seen = set()
 
     def take(timeout):
@@ -259,6 +260,10 @@ def run_server(cmd, cwd, commands, expect, start_timeout, wait, env, log=None):
                 seen.add(name)
         elif ERROR.search(line):
             res["errors"].append(line.strip()[:400])
+            state["sep"] = " Available versions: " if "requested invalid version" in line else None
+        elif state["sep"] and VERSION.match(line.strip()):  # BDS lists the versions it has on the next lines
+            res["errors"][-1] += state["sep"] + line.strip()
+            state["sep"] = ", "
 
     def send(text):
         try:

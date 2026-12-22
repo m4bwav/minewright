@@ -13,23 +13,23 @@
   "source": null,
   "topic": "Designing and writing Minecraft Bedrock add-ons with an AI agent: design before code, stable Script API patterns, kid-fair rules, playtest checklist",
   "tier": "moderate",
-  "interval_days": 14,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-31",
+  "interval_days": 29,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-20",
   "verify_at_use": false,
   "volatile_claims": [
-    "@minecraft/server stable 2.11.0",
-    "@minecraft/server-ui stable 2.3.0",
+    "@minecraft/server stable 2.12.0",
+    "@minecraft/server-ui stable 2.4.0",
     "@minecraft/server-gametest has no stable release",
     "custom add-ons earn no achievements",
     "experiments are permanent on a world",
-    "Creator Tools ships an MCP server and six skills"
+    "Creator Tools ships an MCP server and its own skills (eleven since 0.22)"
   ],
   "contradiction": null,
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 1,
+    "pinned_min": 0,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -57,12 +57,18 @@
       "m": 0.3,
       "interval_after": 14,
       "note": "@minecraft/server 2.12.0 stable; pointed to mct upgrade; cost: searches 2 · fetches 1 (failed) · tool calls 4"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.2,
+      "interval_after": 14,
+      "note": "lowest stable module version that works; no practice news"
     }
   ],
   "counts": {
     "learnings": 13,
-    "changes": 3,
-    "research": 9,
+    "changes": 5,
+    "research": 10,
     "tests": 4
   },
   "consolidate_every": 25,

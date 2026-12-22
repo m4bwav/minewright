@@ -48,6 +48,13 @@ Best sources: Mojang's repositories and npm. Noisy: forum threads quoting old fo
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · `mct upgrade` and `mct validate` on a 1.26.70 copy of the example
+- Summary: `mct upgrade` 0.23.1 raises manifests, script modules, item and block formats, functions and command blocks, not entity `format_version`s. On the upgraded copy `mw_check.py --mct-npx` found no error; FORMATVER now asks client entities for 1.26.70 and still lands in `noise`, ENTITYTYPE recommends 1.26.70 for the behavior entity. Nothing new since 12-21 in the other tracks.
+- Track: tooling, testing
+- Sources: local runs 2026-12-22; https://github.com/Mojang/minecraft-creator-tools/releases/tag/v0.22.0
+- Magnitude: 0.1
+- Applied: C-20261222-1
+
 ### R-20261221-1 · 2026-12-21 · Quiet: 0.23.1 still latest, 0.20.1 is a backport
 - Summary: Creator Tools `latest` is still 0.23.1, the pinned version. 0.20.1 (2026-12-19) is a maintenance release on the npm tag `release-0.20.x`: it removes a false CDWORLDDATA101 error and a hang when validating worlds with an unreadable level.dat. mw_check.py passes only packs to mct, so neither case arises. Blockception schemas: still v1.21.73-0. `@minecraft/server` 2.12.0 still stable. The volatile claim named 0.20.0 after the pin moved on 12-18; corrected. Practice: nothing dated on mct in CI. Testing: nothing new.
 - Track: tooling, subject, practice, testing

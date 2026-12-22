@@ -4,6 +4,16 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-2 · 2026-12-22 · Checked after each game release
+- because: R-20261222-1 (stable releases on 2026-09-15, 10-27 and 12-08, six weeks apart)
+- files: evergreen.json (tier `fast` to `moderate`, due 2027-01-20), RESEARCH.md (Search plan)
+- Six of the nine checks between 2026-10-27 and 12-18 found almost nothing: they fell between two game releases.
+
+### C-20261222-1 · 2026-12-22 · Lowest module version that works, ESLint 10, `mct upgrade` (0.2.3)
+- because: R-20261222-1, R-20261222-2, R-20261222-3
+- files: SKILL.md (Steps 2 and 3), references/versions-and-formats.md (three sections), examples/given-jar (package.json, lock file)
+- The skill said to name the newest module versions and that ESLint 10 breaks the lint plugin. Naming the newest shuts out players who have not updated, and the example had run on ESLint 10 since October.
+
 ### C-20261218-2 · 2026-12-18 · Pins moved after a green fixture run (0.2.0)
 - because: R-20261218-2; owner answer "mc-pins: test and bump if green"
 - files: SKILL.md (module versions)

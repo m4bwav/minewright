@@ -9,7 +9,7 @@ Outcome: on-screen information that works on every platform with the vanilla tit
 
 ## Step 0: freshness (every use, one read)
 
-Read `evergreen.json` next to this file. This skill is tier `fast`: the JSON UI to Ore UI migration moves screens without notice. If `contradiction` is set or today is on or after `next_due`, tell the user in one line, do the task with the current content, then refresh (`evergreen-refresh`). If `verify_at_use` is true, re-check `volatile_claims` first. If `tests.failing` is non-empty, say so and run `evergreen-tune` after the task.
+Read `evergreen.json` next to this file. The JSON UI to Ore UI migration moves screens without notice. If `contradiction` is set or today is on or after `next_due`, tell the user in one line, do the task with the current content, then refresh (`evergreen-refresh`). If `verify_at_use` is true, re-check `volatile_claims` first. If `tests.failing` is non-empty, say so and run `evergreen-tune` after the task.
 
 ## Step 1: the vanilla layer (always)
 
@@ -27,7 +27,7 @@ player.onScreenDisplay.setActionBar("Diamond  29:41");
 
 ## Step 2: decide whether JSON UI is worth it
 
-JSON UI is the resource-pack UI language. `hud_screen.json` is still JSON UI in Mojang's current samples (updated for 1.26.60), so a pack can still restyle the HUD. But:
+JSON UI is the resource-pack UI language. `hud_screen.json` is still JSON UI in Mojang's current samples (last changed for 1.26.60, the same file in 1.26.70), so a pack can still restyle the HUD. But:
 
 - The community wiki warns that JSON UI is being replaced by Ore UI, which resource packs cannot modify, and that JSON UI add-ons will eventually break. Mojang has published no timeline. The hotbar selector has already moved to Ore UI (per community feedback threads). In 1.26.60 (bedrock-samples v1.26.60.5) the JSON UI hotbar was restructured: slots are painted by a new `hotbar_slots_renderer` custom control, `hotbar_grid` sits inside a new `hotbar_grid_frame`, and the old `hotbar_renderer` child is gone, so re-check any pack that overrides hotbar controls by name.
 - Emojis and custom glyphs do not render on Ore UI screens.
@@ -82,4 +82,4 @@ If the user corrects you, the same error happens twice, a workaround is found, o
 
 ## Maintenance
 
-This skill is evergreen (tier `fast`; the schedule is in `evergreen.json`). Files: `evergreen.json` (state), [RESEARCH.md](RESEARCH.md) (findings and search plan), [CHANGELOG.md](CHANGELOG.md) (every change, with reasons), [LEARNINGS.md](LEARNINGS.md) (lessons), [TESTS.md](TESTS.md) and `evals/evals.json` (the cases that prove it and the runs). Protocol: MAINTENANCE.md (pointer to the installed evergreen plugin). Refresh with `evergreen-refresh`; test with `evergreen-test`; fix a failure with `evergreen-tune`. Sibling skills in this suite: minewright-checks, minewright-hud, minewright-project, minewright-server, minewright-workflow.
+This skill is evergreen (tier and schedule in `evergreen.json`). Files: `evergreen.json` (state), [RESEARCH.md](RESEARCH.md) (findings and search plan), [CHANGELOG.md](CHANGELOG.md) (every change, with reasons), [LEARNINGS.md](LEARNINGS.md) (lessons), [TESTS.md](TESTS.md) and `evals/evals.json` (the cases that prove it and the runs). Protocol: MAINTENANCE.md (pointer to the installed evergreen plugin). Refresh with `evergreen-refresh`; test with `evergreen-test`; fix a failure with `evergreen-tune`. Sibling skills in this suite: minewright-checks, minewright-hud, minewright-project, minewright-server, minewright-workflow.

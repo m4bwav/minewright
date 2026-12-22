@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · The report names the module versions the server has (0.2.3)
+- because: R-20261222-1
+- files: scripts/bds_run.py (run_server), SKILL.md (Step 2), tests/test_scripts.py, evergreen.json (claims, due 2027-01-20)
+- The skill promised the list, but the server prints it on the lines after the error, and only the first line reached `errors`.
+
 ### C-20261218-2 · 2026-12-18 · Pins moved after a green fixture run (0.2.0)
 - because: R-20261218-2; owner answer "mc-pins: test and bump if green"
 - files: scripts/bds_run.py (DEFAULT_VERSION), SKILL.md Step 1

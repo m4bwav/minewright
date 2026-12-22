@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: Bedrock HUD and UI for add-ons: JSON UI hud_screen, Ore UI risk, title and actionbar patterns, animations, item textures, server-ui forms, vanilla fallback. Tier `fast`. Dates are in `evergreen.json`.
+Topic: Bedrock HUD and UI for add-ons: JSON UI hud_screen, Ore UI risk, title and actionbar patterns, animations, item textures, server-ui forms, vanilla fallback. Tier and dates are in `evergreen.json`.
 
 ## Current understanding
 
@@ -51,6 +51,13 @@ Best sources: Mojang/bedrock-samples, wiki.bedrock.dev, Microsoft Learn. Noisy: 
 ## Findings log
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · Quiet; HUD facts move with the game release
+- Summary: One day after the last pass nothing moved: `@minecraft/server-ui` 2.4.0 is still stable, bedrock-samples has no commit since v1.26.70.3 (2026-12-08), bedrock-wiki none since 12-13. `resource_pack/ui/hud_screen.json` is byte-identical in v1.26.60.5 and v1.26.70.3 (same blob), so an override written for one fits the other. Stable releases came on 2026-09-15, 10-27 and 12-08, so the next check belongs to the day after the next one, expected around 2027-01-19. Tooling, practice and testing: nothing new.
+- Track: subject, tooling, practice, testing
+- Sources: https://registry.npmjs.org/@minecraft/server-ui, https://github.com/Mojang/bedrock-samples/commits/main, https://github.com/Bedrock-OSS/bedrock-wiki/commits/main
+- Magnitude: 0.05
+- Applied: C-20261222-1
 
 ### R-20261221-1 · 2026-12-21 · Subject: data-driven forms are stable and Step 5 did not name them
 - Summary: The stable types of `@minecraft/server-ui` export `CustomForm`, `MessageBox` and `ObservableString`, `ObservableNumber`, `ObservableBoolean`, `ObservableUIRawMessage` in 2.1.0, 2.2.0, 2.3.0 and 2.4.0; Step 5 listed only the three static forms. A form whose content changes while open no longer needs closing and reopening. They are still dialogs, so the "not a HUD" rule holds. 2.4.0 (2026-12-08) adds `multiButtonRow`, `ButtonData`, `MessageBoxOptions` and `button3WithOptions`. Learn's guide (updated 2026-05-05) mixes a plain `Observable` import with the typed classes; no stable version checked exports `Observable`. Read from the types, not run on a server.

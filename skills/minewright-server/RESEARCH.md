@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: Live testing a Bedrock add-on on Bedrock Dedicated Server: download, world setup, pack activation, scriptevent self-tests, markers, loopback. Tier `moderate`. Last refresh 2026-10-27; next due 2026-11-26.
+Topic: Live testing a Bedrock add-on on Bedrock Dedicated Server: download, world setup, pack activation, scriptevent self-tests, markers, loopback. Tier and dates are in `evergreen.json`.
 
 ## Current understanding
 
@@ -50,6 +50,11 @@ Best sources: the download links API, the zip's own release-notes.txt, Microsoft
 ## Findings log
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · Server 1.26.71.1 still current; what it says about a version it lacks
+- Summary: The download links API serves 1.26.71.1 (preview 1.27.0.22), the default here. Asked for `@minecraft/server` 9.9.9 it logs `requested invalid version [9.9.9]`, an empty line, `Available versions:` and one version per line: 0.1.0, 1.19.0, 2.12.0, 2.13.0-beta, 3.0.0-alpha (`server-ui`: 0.1.0, 1.3.0, 2.4.0, 2.5.0-beta, 3.0.0-alpha). Older stable versions load although they are not listed. The Learn scripting page (2025-07-17) still names the same default modules and says that Realms run no experimental Script APIs. Tooling, practice and testing: nothing new since 12-18.
+- Track: subject, testing. Sources: local runs 2026-12-22, https://net-secondary.web.minecraft-services.net/api/v1.0/download/links, https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/scripting
+- magnitude 0.2 · applied: C-20261222-1
 
 ### R-20261218-2 · 2026-12-18 · Verified: BDS 1.26.71.1, @minecraft/server 2.12.0, Creator Tools 0.23.1
 - Summary: On Windows, `bds_run.py tests/fixtures/addon --version 1.26.71.1 --download` with the fixture on `@minecraft/server` 2.12.0 started in 5.3 s and `scriptevent fixture:selftest` returned PASS; the example (given-jar, rebuilt on 2.12.0) passed all 11 `[MWTEST]` markers with no script errors. `mw_check.py examples/given-jar --mct-npx` on `@minecraft/creator-tools@0.23.1` exited 0 with 0 errors; the COMJSON uv_anim false positive of 0.20.0 is gone, FORMATVER and UNLINK noise remain. Pins moved: BDS default 1.26.71.1, mct 0.23.1, fixtures and example 2.12.0.
