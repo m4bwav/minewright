@@ -2,22 +2,22 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: Bedrock add-on project layout: BP and RP manifests, UUIDs, module dependencies, TypeScript build with esbuild, .mcaddon packaging, install per platform. Tier `fast`. Last refresh 2026-10-27; next due 2026-11-10.
+Topic: Bedrock add-on project layout: BP and RP manifests, UUIDs, module dependencies, TypeScript build with esbuild, .mcaddon packaging, install per platform. Tier and dates are in `evergreen.json`.
 
 ## Current understanding
 
-- Versions on 2026-10-27: Minecraft Bedrock 1.26.60 (`@minecraft/vanilla-data` latest 1.26.60); `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0 stable on npm. The Learn server-ui module page still says 2.2.0 (doc lag); Bedrock Dedicated Server 1.26.60.6 accepts 2.3.0 (verified), so npm wins.
-- Manifests in `Mojang/bedrock-samples` main: `format_version` 2 and `min_engine_version` `[1, 26, 60]` since v1.26.60.5 (2026-10-28); the skill uses [1, 26, 60] since C-20261103-1, as a wider floor.
-- Build: `@minecraft/core-build-tasks` 5.7.1 (Mojang/minecraft-scripting-libraries); the `ts-starter` sample lives in `microsoft/minecraft-scripting-samples`, last touched 2025-11-07, with caret ranges `^2.0.0`. `eslint-plugin-minecraft-linting` 2.0.13. Creator Tools 0.21.0 (2026-11-06; 0.20.0 needs Node 22+).
-- Windows GDK path `%appdata%\Minecraft Bedrock\users\shared\games\com.mojang`; the UWP LocalState path is legacy. MCPE-227874: double-click import silently fails while the game runs (confirmed, GDK label, fix slated for Preview 1.26.70.20).
+- Versions on 2026-12-22: game 1.26.70 (servers 1.26.71.1), `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0, `@minecraft/vanilla-data` 1.26.70. Release candidates 2.13.0 and 2.5.0 are built on 1.27.0 previews. Stable modules ship with the game, every six weeks since August.
+- A pack that names an older stable module version loads on a newer game; one that names a newer version does not (R-20261222-1).
+- `Mojang/bedrock-samples` main: `format_version` 2, `min_engine_version` `[1, 26, 70]` since v1.26.70.3 (2026-12-08).
+- Build: `@minecraft/core-build-tasks` 5.7.1; the `ts-starter` sample in `microsoft/minecraft-scripting-samples` has caret ranges `^2.0.0`. `eslint-plugin-minecraft-linting` 2.0.13 has one rule, which runs under ESLint 9 and 10. TypeScript 7 waits for `typescript-eslint` (R-20261222-2).
+- Creator Tools 0.23.1: `mct upgrade` moves an add-on to a newer game on a copy (R-20261222-3).
+- Windows GDK path `%appdata%\Minecraft Bedrock\users\shared\games\com.mojang`, Preview under `Minecraft Bedrock Preview`; the UWP LocalState path is legacy. MCPE-227874 (import fails while the game runs) is resolved, fixed in 1.26.70.
 - Consoles: Microsoft's install tutorial gives no local import for consoles, only "activate on Windows, upload to a Realm". Experimental Script APIs do not run on Realms.
 - Pack size: Creator Tools validation warns above about 100 MB (mobile and Realms uploads).
-
-- Entity components depend on `format_version`: `minecraft:pushable` is rejected from 1.26.10 (BDS-verified, R-20261027-5). Vanilla resource files stay at 1.8.0 to 1.10.0. The working dev dependency set pins TypeScript 5.9.3 and ESLint 9.39.5 because the lint plugins do not accept TypeScript 7 or ESLint 10 (R-20261027-6).
+- Entity components depend on `format_version`: `minecraft:pushable` is rejected from 1.26.10 (R-20261027-5). Vanilla resource files stay at 1.8.0 to 1.10.0.
 
 ## Open questions
 
-- When does the MCPE-227874 fix reach a stable release?
 - Android 12+ scoped storage claim comes from the community wiki only; a Microsoft source would be better.
 - Does base Realms (not Plus) accept an uploaded world with add-ons baked in? No source found either way.
 - Exact Learn URL of the Creator Tools pack-size rule (the guessed one returned 404).
@@ -25,11 +25,12 @@ Topic: Bedrock add-on project layout: BP and RP manifests, UUIDs, module depende
 
 ## Search plan
 
-Four tracks; every refresh runs at least one query on each, scoped to the time since the last refresh.
+Four tracks; every refresh runs at least one query on each, scoped to the time since the last refresh. Best done the day after a game release: they came on 2026-09-15, 10-27 and 12-08, so the next is expected around 2027-01-19.
 
 Subject:
 
-- npm dist-tags for `@minecraft/server`, `@minecraft/server-ui`, `@minecraft/vanilla-data`
+- npm dist-tags and publish dates for `@minecraft/server`, `@minecraft/server-ui`, `@minecraft/vanilla-data`
+- the server build: `https://net-secondary.web.minecraft-services.net/api/v1.0/download/links` (the download page itself often times out)
 - `Mojang/bedrock-samples` `behavior_pack/manifest.json` on `main` (format_version, min_engine_version)
 - `https://mojira.dev/MCPE-227874` (import bug status); Learn `gdkpcprojectfolder` and `gettingstarted`
 
@@ -45,12 +46,25 @@ Practice:
 Testing:
 
 - this repository's `tests/test_scripts.py`; `mct validate` rule list changes in Creator Tools releases
+- the example's `package.json` against npm: does `typescript-eslint`'s peer range reach TypeScript 7 yet?
 
 Best sources: npm registry, Mojang GitHub, Microsoft Learn, mojira.dev for bugs. Noisy: download sites that rehost `.mcaddon` files.
 
 ## Findings log
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · Older module versions load, newer ones do not; one release every six weeks
+- Summary: On server 1.26.71.1 the fixture passed its self-test with `@minecraft/server` 2.12.0, 2.11.0, 2.0.0 and 1.15.0 and with `server-ui` 2.3.0 and 2.0.0; 2.13.0 and 9.9.9 gave `requested invalid version` and a list (0.1.0, 1.19.0, 2.12.0, 2.13.0-beta, 3.0.0-alpha). npm publish dates and release-candidate names tie 2.9.0 to game 1.26.40 (08-04), 2.10.0 to 1.26.50 (09-15), 2.11.0 to 1.26.60 (10-27) and 2.12.0 to 1.26.70 (12-08). Quiet: npm `latest` unchanged since 12-08, bedrock-samples no commit since v1.26.70.3, MCPE-227874 Resolved/Fixed, the two Learn install pages unchanged (updated 2025-11-11 and 2026-01-28), bedrock-wiki nothing since 12-13.
+- Track: subject, practice · Sources: local runs 2026-12-22; https://registry.npmjs.org/@minecraft/server, https://registry.npmjs.org/@minecraft/server-ui, https://net-secondary.web.minecraft-services.net/api/v1.0/download/links, https://mojira.dev/MCPE-227874, https://learn.microsoft.com/en-us/minecraft/creator/documents/gdkpcprojectfolder, https://learn.microsoft.com/en-us/minecraft/creator/documents/gettingstarted · Magnitude: 0.4 · Applied: C-20261222-1, C-20261222-2
+
+### R-20261222-2 · 2026-12-22 · ESLint 10 works with the Minecraft lint plugin; TypeScript 7 still does not install
+- Summary: Corrects R-20261027-6. The example installed, type-checked, linted, passed 42 unit tests and built with ESLint 10.17.0 and TypeScript 6.0.3, and again with 5.9.3; the plugin's rule reported a planted `runCommand('summon cow 0 0 0')` both times. With TypeScript 7.1.2 `npm install` stops at `typescript-eslint` 8.77.0's peer range `>=4.8.4 <6.1.0`. The example's lock file held `cross-spawn` 7.0.6 (three advisories for Windows, one critical), `minimatch` and `semver` with moderate ones; `npm audit fix` leaves none.
+- Track: tooling, testing · Sources: local runs 2026-12-22; https://registry.npmjs.org/typescript-eslint, https://github.com/advisories/GHSA-ghv9-86vm-4v8m · Magnitude: 0.4 · Applied: C-20261222-1
+
+### R-20261222-3 · 2026-12-22 · `mct upgrade` tried on the example
+- Summary: Creator Tools 0.23.1 raised a copy of the example from 1.26.50 to 1.26.70 in seconds: `min_engine_version`, both pack versions and the dependency between them; 2 of 64 files changed. Its areas are manifests, scripts, item and block format versions, functions and structures, so entity `format_version`s stay. The copy passed mw_check.py with Creator Tools and all 11 self-test markers on server 1.26.71.1.
+- Track: tooling · Sources: local runs 2026-12-22; https://github.com/Mojang/minecraft-creator-tools/releases/tag/v0.22.0 · Magnitude: 0.3 · Applied: C-20261222-1
 
 ### R-20261218-2 · 2026-12-18 · Verified: BDS 1.26.71.1, @minecraft/server 2.12.0, Creator Tools 0.23.1
 - Summary: On Windows, `bds_run.py tests/fixtures/addon --version 1.26.71.1 --download` with the fixture on `@minecraft/server` 2.12.0 started in 5.3 s and `scriptevent fixture:selftest` returned PASS; the example (given-jar, rebuilt on 2.12.0) passed all 11 `[MWTEST]` markers with no script errors. `mw_check.py examples/given-jar --mct-npx` on `@minecraft/creator-tools@0.23.1` exited 0 with 0 errors; the COMJSON uv_anim false positive of 0.20.0 is gone, FORMATVER and UNLINK noise remain. Pins moved: BDS default 1.26.71.1, mct 0.23.1, fixtures and example 2.12.0.

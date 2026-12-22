@@ -13,13 +13,13 @@
   "source": null,
   "topic": "Live testing a Bedrock add-on on Bedrock Dedicated Server: download, world setup, pack activation, scriptevent self-tests, markers, loopback",
   "tier": "moderate",
-  "interval_days": 14,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-31",
+  "interval_days": 29,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-20",
   "verify_at_use": false,
   "volatile_claims": [
-    "BDS stable 1.26.60.6 and its download URL",
-    "BDS 1.26.60.6 accepted script module versions",
+    "BDS stable 1.26.71.1 and its download URL",
+    "BDS 1.26.71.1 module versions: older stable ones load, newer ones do not",
     "default permissions.json module list",
     "no /gametest runall",
     "loopback exemption uses package SIDs",
@@ -29,7 +29,7 @@
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 1,
+    "pinned_min": 0,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -56,12 +56,18 @@
       "date": "2026-12-18",
       "m": 0.3,
       "interval_after": 14
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.2,
+      "interval_after": 14,
+      "note": "1.26.71.1 still current; the report now names the versions the server has"
     }
   ],
   "counts": {
     "learnings": 8,
-    "changes": 4,
-    "research": 8,
+    "changes": 6,
+    "research": 9,
     "tests": 3
   },
   "consolidate_every": 25,

@@ -35,7 +35,7 @@ Name the page in the reply. If a page cannot be reached, say the API is unverifi
 
 ## Step 3: stable modules only
 
-- Depend on `@minecraft/server` and `@minecraft/server-ui` by their stable version strings (current numbers: minewright-project). A `-beta` version needs the Beta APIs experiment, and turning any experiment on marks the world experimental for good: it cannot be turned back.
+- Depend on `@minecraft/server` and `@minecraft/server-ui` by a stable version string: the lowest that has the APIs you use, because a game older than that version loads no script of the pack (numbers: minewright-project). A `-beta` version needs the Beta APIs experiment, and turning any experiment on marks the world experimental for good: it cannot be turned back.
 - GameTest (`@minecraft/server-gametest`) has never had a stable release, so it is not the default test route; the scriptevent self-test is.
 - Custom add-ons do not earn achievements (only Marketplace add-ons do), experiments or not. Tell the user before they build on a survival world they care about; a copy of the world is safer.
 

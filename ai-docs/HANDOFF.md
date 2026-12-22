@@ -3,23 +3,22 @@
 <!-- Keep under 50 lines. Replace, never append. Written at the end of a work session so the next one starts without re-deriving state. -->
 
 ## Current state
-- 0.1.1 is released: https://github.com/m4bwav/minewright/releases/tag/v0.1.1 (skills zip and `given-jar-0.1.1.mcaddon`). Pack versions 0.1.1.
-- 0.1.1 is the first round of playtest requests: the calm eye is bloodshot; during the hunt the whites go blood red; the pack icon is the eye alone on black (red iris, bloodshot white, no sphere); the sphere is named "The Given" in game (add-on name and namespace unchanged); new operator command `/given_jar:attack` (summons if needed, starts the hunt now). See examples/given-jar/ART.md "Bloodshot".
+- 0.2.3 (2026-12-22): all five skills refreshed for game 1.26.70. New facts: a pack may name an older stable module version, so name the lowest that works; ESLint 10 works with the Minecraft lint plugin, TypeScript 7 does not install yet; `mct upgrade` moves an add-on to a newer game on a copy. `bds_run.py` reports the module versions a server has.
+- Refresh rhythm: Mojang released on 2026-09-15, 10-27 and 12-08, six weeks apart. All five skills are due on 2027-01-20, the day after the next expected release.
+- The example (`examples/given-jar`, pack version 0.1.1) is on CurseForge, project 1773067: https://www.curseforge.com/minecraft-bedrock/addons/the-given-given-jar. Process: skills/minewright-project/references/publishing.md; stage files with examples/given-jar/scripts/listing.py; page text in examples/given-jar/listing/LISTING.md.
+- The example's development packages are set to versions at least a week old, with no known advisory (`npm audit`: 0). Its game content is unchanged, so the pack version is too.
+- Checks: 42 unit tests, 11 self-test markers on server 1.26.71.1, `python tests/test_scripts.py` (19). CI's Python 3.9 leg runs on ubuntu-24.04 (ubuntu-latest has no 3.9).
 - Art is reproducible: `python scripts/bloodshot.py` paints onto the 0.1.0 pictures in `art/base/`, then `python scripts/make_textures.py`.
-- 42 unit tests, 11 BDS self-test markers on BDS 1.26.60.6; CI green. CI's Python 3.9 leg runs on ubuntu-24.04 (ubuntu-latest became 26.04 on 2026-10-19 and has no 3.9).
-- Wiki updated for 0.1.1 (Given-Jar-Example page). How it was made: [notes/2026-10-27-github-wiki.md](notes/2026-10-27-github-wiki.md).
+- Wiki: how it was made is in [notes/2026-10-27-github-wiki.md](notes/2026-10-27-github-wiki.md). Quoted outputs there are from 0.1.0; version facts were corrected for 0.2.3.
 - Decisions: [namespace and public layout](decisions/2026-10-27-given-jar-example-namespace-and-public-layout.md), [stable APIs and the BDS self-test](decisions/2026-10-27-stable-apis-only-bds-scriptevent-self-test-instead-of-gamete.md).
 
-- 2026-10-29: 0.1.1 tested in game by the owner (looked good) and posted on CurseForge, project 1773067 (Minecraft Bedrock, Addons; file tagged 26.50, the newest CurseForge lists). Approved and public by 2026-10-30: https://www.curseforge.com/minecraft-bedrock/addons/the-given-given-jar (3 downloads at first check); linked from both READMEs, LISTING.md and the wiki. Process: skills/minewright-project/references/publishing.md; stage files with examples/given-jar/scripts/listing.py; page text in examples/given-jar/listing/LISTING.md.
-
-- 2026-10-30: family playtest of 0.1.1 passed; the owner reports "it works great", no misses to fix.
-- 2026-10-30: owed evals re-run (T-20261030-1 in both skills' TESTS.md): workflow action-1 3/3 with, 0/3 without (KEEP); checks outcome-1 now has fixture addon-ts and a wider regex, 3/3 with. Dependabot @types/node 26 and eslint 10 merged (#4, #3); #2 (@eslint/js 10) asked to rebase.
-
 ## Owed
+- The Dependabot pull request for TypeScript 7 (#17) fails until `typescript-eslint` widens its peer range (`<6.1.0` in 8.77.0). Leave it open; it shows when that changes.
+- Dependabot alerts are switched off for this repository, so advisories in the example's lock file show up only through `npm audit`.
 - MCPEDL as a second home only if the owner wants it. New CurseForge files go through moderation (publishing.md).
 - Known: eye_red's pupil sits about (66,69) of 128, so the iris cube crop is a few pixels off on the hunt eye (ART.md).
-- Clean baselines: on this machine the no-skill arm finds the skill junctions in ~/.claude/skills (checks LEARNINGS 2026-10-30); a clean one needs `claude plugin eval` (WSL2 for Bash cases) or the junction removed for the run.
+- Clean baselines: with the skills linked into the user's skills folder, the no-skill arm still finds them (checks LEARNINGS 2026-10-30); a clean one needs `claude plugin eval` (WSL2 for Bash cases) or the links removed for the run.
 - Creator Tools only via npx; Linux BDS and Realms untested.
 
 ## Next single action
-Housekeeping done 2026-10-30: everlast-setup learnings moved to m4bwav/everlast (PR #21); evergreen-protocol refresh PR #35 and comfyui-gen refresh PR #101 merged (claims due again 2026-11-02). Nothing owed for minewright unless the owner reports a miss; optional items are under Owed.
+Nothing owed until the next game release. After it: refresh the five skills, starting with minewright-project's version table, then `bds_run.py`'s default version.

@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · What `mct upgrade` leaves alone; checked after each game release (0.2.3)
+- because: R-20261222-1
+- files: SKILL.md (Pitfalls), evergreen.json (tier `fast` to `moderate`, due 2027-01-20)
+- The upgrade does not touch entity format versions, the ones that break components. Creator Tools releases cluster around the game's, which come every six weeks.
+
 ### C-20261218-2 · 2026-12-18 · Pins moved after a green fixture run (0.2.0)
 - because: R-20261218-2; owner answer "mc-pins: test and bump if green"
 - files: scripts/mw_mct.py (MCT_PKG), SKILL.md (Creator Tools, Pitfalls), evals fixture

@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: Designing and writing Minecraft Bedrock add-ons with an AI agent: design before code, stable Script API patterns, kid-fair rules, playtest checklist. Tier `moderate`. Last refresh 2026-10-27; next due 2026-11-26.
+Topic: Designing and writing Minecraft Bedrock add-ons with an AI agent: design before code, stable Script API patterns, kid-fair rules, playtest checklist. Tier and dates are in `evergreen.json`.
 
 ## Current understanding
 
@@ -55,6 +55,11 @@ Best sources: npm registry JSON, Microsoft Learn with `view=minecraft-bedrock-st
 ## Findings log
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · A pack may ask for an older stable module version
+- Summary: Tested on server 1.26.71.1: 2.11.0, 2.0.0 and 1.15.0 load, 2.13.0 does not (minewright-project R-20261222-1). Stable modules ship with the game every six weeks; 2.12.0 and 2.4.0 are still the newest. `server-gametest` has only beta lines (1.0.0-beta on 1.26.71). Creator Tools 0.22 added five skills (add-script, override-vanilla, particles, preview-content, upgrade-content). Practice: no dated write-up since 12-18.
+- Track: subject, tooling, practice, testing. Sources: local runs 2026-12-22, https://registry.npmjs.org/@minecraft/server, https://github.com/Mojang/minecraft-creator-tools/releases/tag/v0.22.0
+- magnitude 0.2 · applied: C-20261222-1
 
 ### R-20261218-1 · 2026-12-18 · Subject and tooling: @minecraft/server 2.12.0 stable; Creator Tools `mct upgrade`
 - Summary: npm dist-tags: @minecraft/server latest 2.12.0 (rc 2.13.0 on 1.27.0-preview.22, beta 2.13.0 on 1.26.71), @minecraft/server-ui latest 2.4.0, server-gametest still beta only (answers part of the gametest question: no stable line). Version numbers live in minewright-project, so nothing here changes. Creator Tools v0.22.0 added `mct upgrade` and an `upgradeContent` MCP tool that raise an add-on's engine, format and script module versions on a copy with a report; worth pointing to for version bumps. v0.23.0 requires a passcode for `mct serve` /mcp. Practice and testing: nothing new.

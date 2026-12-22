@@ -22,13 +22,13 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-27
 
-### L-003 · 2026-10-27 · The newest TypeScript and ESLint break the Minecraft lint plugin
-- Trigger: npm installed TypeScript 7.0.2 and ESLint 10 by default; typescript-eslint 8.72.1 allows TypeScript below 6.1 and eslint-plugin-minecraft-linting 2.0.13 depends on TypeScript ^5.6 and ESLint ^9.17.
-- Hypothesis: The lint ecosystem lags the compiler's major releases.
-- Rule: Pin TypeScript 5.9.3 and ESLint 9.39.5 (table in references/versions-and-formats.md).
-- Evidence: R-20261027-6
+### L-003 · 2026-10-27, corrected 2026-12-22 · TypeScript 7 does not install next to typescript-eslint; ESLint 10 works
+- Trigger: npm installed TypeScript 7.0.2 and ESLint 10 by default, and both were blamed for the lint failure. On 2026-12-22 the example, on ESLint 10 since October, linted cleanly and the plugin's rule still reported a planted command.
+- Hypothesis: `typescript-eslint`'s peer range (`<6.1.0`) stops TypeScript 7. The Minecraft plugin's `eslint ^9.17.0` is a plain dependency that npm installs for the plugin alone, so it does not limit the project's own ESLint.
+- Rule: Pin TypeScript 6.0.x and take ESLint 10 (table in references/versions-and-formats.md). Change one package at a time before blaming it, and plant a violation to see that a lint rule still fires.
+- Evidence: R-20261222-2; examples/given-jar/package.json
 - Scope: skill
-- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-27
+- Status: active · helpful 1 · harmful 1 · last_confirmed 2026-12-22
 
 ### L-004 · 2026-10-27 · npm 11 skips esbuild's install script, and that is fine
 - Trigger: npm ci printed an allow-scripts warning for esbuild 0.28.2's postinstall.
@@ -85,3 +85,11 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Evidence: CurseForge project 1773067, 2026-10-29; C-20261029-1
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-29
+
+### L-011 · 2026-12-22 · A copied version table falls behind the file that CI tests
+- Trigger: bot updates moved the example to ESLint 10 on 2026-10-30 and later; the skill's table kept telling users that ESLint 10 breaks the plugin for seven weeks.
+- Hypothesis: the table was a second copy of `examples/given-jar/package.json`, and nothing compared the two.
+- Rule: point at the tested file and keep only the reasons in the table. At each refresh, compare the numbers with the example first.
+- Evidence: C-20261222-1; pull requests that merged ESLint 10 into the example
+- Scope: skill
+- Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-22

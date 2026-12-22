@@ -35,6 +35,13 @@ for line in sys.stdin:
     elif line == "scriptevent fixture:good":
         print("[2026-01-01 00:00:01:000 WARN] [Scripting] [MWTEST] PASS fixture", flush=True)
         print("[2026-01-01 00:00:01:000 WARN] [Scripting] [MWTEST] DONE", flush=True)
+    elif line == "scriptevent fixture:version":  # as server 1.26.71.1 printed it on 2026-12-22
+        at = "[2026-01-01 00:00:01:000 ERROR] [Scripting] Plugin "
+        print(at + "[fixture BP - 1.0.0] - failed to create context.", flush=True)
+        print(at + "[fixture BP] - module [fixture BP - 1.0.0] requested invalid version [9.9.9] of [@minecraft/server].", flush=True)
+        print("\nAvailable versions:\n0.1.0\n1.19.0\n2.12.0\n2.13.0-beta\n3.0.0-alpha\n\n", flush=True)
+        print(at + "[fixture BP - 1.0.0] - run failed, no runtime or context available.\n1.2.3", flush=True)
+        print("[2026-01-01 00:00:01:000 WARN] [Scripting] [MWTEST] DONE", flush=True)
     elif line == "stop":
         print("Quit correctly", flush=True)
         sys.exit(0)
@@ -300,6 +307,14 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(code, 0, raw)
         self.assertTrue(out["ok"])
         self.assertEqual(out["summary"], {"pass": 1, "fail": 0, "missing": [], "errors": 0})
+
+    def test_module_version_the_server_lacks(self):
+        code, out, raw = self.fake_run("--cmd", "scriptevent fixture:version", "--wait", "3")
+        self.assertEqual(code, 1, raw)
+        self.assertEqual(len(out["errors"]), 3, raw)
+        self.assertTrue(out["errors"][1].endswith("of [@minecraft/server]. Available versions: 0.1.0, 1.19.0, 2.12.0, "
+                                                  "2.13.0-beta, 3.0.0-alpha"), raw)
+        self.assertTrue(out["errors"][2].endswith("no runtime or context available."), "a later version line belongs to no error")
 
     def test_missing_expected_marker(self):
         code, out, raw = self.fake_run("--cmd", "scriptevent fixture:good", "--expect", "fixture",

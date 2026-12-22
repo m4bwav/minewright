@@ -12,17 +12,17 @@
   "protocol": "plugin",
   "source": null,
   "topic": "Bedrock add-on project layout: BP and RP manifests, UUIDs, module dependencies, TypeScript build with esbuild, .mcaddon packaging, install per platform",
-  "tier": "fast",
-  "interval_days": 3,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-22",
+  "tier": "moderate",
+  "interval_days": 29,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-20",
   "verify_at_use": false,
   "volatile_claims": [
     "@minecraft/server stable 2.12.0",
     "@minecraft/server-ui stable 2.4.0",
-    "min_engine_version [1, 26, 70] in bedrock-samples (skill uses 1.26.70)",
+    "min_engine_version [1, 26, 70] in bedrock-samples",
     "@minecraft/core-build-tasks 5.7.1",
-    "eslint-plugin-minecraft-linting 2.0.13",
+    "eslint-plugin-minecraft-linting 2.0.13 runs under ESLint 10; typescript-eslint's peer range excludes TypeScript 7",
     "Windows GDK com.mojang path",
     "MCPE-227874 import-while-running fixed in 1.26.70",
     "consoles install only through a Realm"
@@ -31,7 +31,7 @@
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 2,
+    "pinned_min": 0,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -94,12 +94,18 @@
       "date": "2026-12-18",
       "m": 0.3,
       "interval_after": 3
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.4,
+      "interval_after": null,
+      "note": "older module versions load on a newer game; ESLint 10 works; mct upgrade tried; releases every six weeks"
     }
   ],
   "counts": {
-    "learnings": 9,
-    "changes": 3,
-    "research": 15,
+    "learnings": 10,
+    "changes": 5,
+    "research": 16,
     "tests": 3
   },
   "consolidate_every": 25,

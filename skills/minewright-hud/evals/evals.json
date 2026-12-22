@@ -68,6 +68,7 @@
     {
       "id": "outcome-1",
       "kind": "outcome",
+      "holdout": true,
       "prompt": "Can I make a custom HUD panel with @minecraft/server-ui that stays on screen while players move?",
       "expectations": [
         "says server-ui forms are dialogs that take over the screen, not a HUD, and points to title/actionbar or JSON UI with the Ore UI risk",
