@@ -2,11 +2,11 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: Checking a Bedrock add-on without the game: JSON, manifests, identifiers, TypeScript, ESLint, Creator Tools validate, unit tests in one JSON report. Tier `moderate`. Last refresh 2026-10-27; next due 2026-11-26.
+Topic: Checking a Bedrock add-on without the game: JSON, manifests, identifiers, TypeScript, ESLint, Creator Tools validate, unit tests in one JSON report. Tier and dates are in `evergreen.json`.
 
 ## Current understanding
 
-- No single official checker covers a whole Bedrock add-on project with TypeScript. Mojang's Creator Tools (`@minecraft/creator-tools` 0.20.0, CLI `mct`) validates packs: `mct validate -i <folder> --json --force -o <temp>`; without `-o` it writes reports into `out/` in the current folder, and without `--force` it returns cached results (from Mojang's own debug-addon skill).
+- No single official checker covers a whole Bedrock add-on project with TypeScript. Mojang's Creator Tools (`@minecraft/creator-tools`, pinned at 0.23.1, CLI `mct`) validates packs: `mct validate -i <folder> --json --force -o <temp>`; without `-o` it writes reports into `out/` in the current folder, and without `--force` it returns cached results (from Mojang's own debug-addon skill).
 - The silent failures players see are invisible entities (no client entity or a missing geometry), missing textures, raw names like `item.foo:bar`, and Content Log errors (Mojang's debug-addon skill lists the same).
 - JSON schemas: Blockception/Minecraft-bedrock-json-schemas (release v1.21.73-0, still maintained), and `Mojang/bedrock-samples` carries schemas under `metadata/json_schemas/` (for example `server/entity/1.26.50/PhysicsComponentDefinition.json`), which the 2026-10-27 tooling report missed.
 - mw_check.py (this skill) passed json, manifest and identifiers on the fixture and failed all three on a broken copy (2026-10-27, Windows, Python 3.14).
@@ -47,6 +47,13 @@ Best sources: Mojang's repositories and npm. Noisy: forum threads quoting old fo
 ## Findings log
 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
+
+### R-20261221-1 · 2026-12-21 · Quiet: 0.23.1 still latest, 0.20.1 is a backport
+- Summary: Creator Tools `latest` is still 0.23.1, the pinned version. 0.20.1 (2026-12-19) is a maintenance release on the npm tag `release-0.20.x`: it removes a false CDWORLDDATA101 error and a hang when validating worlds with an unreadable level.dat. mw_check.py passes only packs to mct, so neither case arises. Blockception schemas: still v1.21.73-0. `@minecraft/server` 2.12.0 still stable. The volatile claim named 0.20.0 after the pin moved on 12-18; corrected. Practice: nothing dated on mct in CI. Testing: nothing new.
+- Track: tooling, subject, practice, testing
+- Sources: https://github.com/Mojang/minecraft-creator-tools/releases/tag/v0.20.1, https://registry.npmjs.org/@minecraft/creator-tools, https://github.com/Blockception/Minecraft-bedrock-json-schemas/releases
+- Magnitude: 0.05
+- Applied: Current understanding and volatile claim (version only)
 
 ### R-20261218-2 · 2026-12-18 · Verified: BDS 1.26.71.1, @minecraft/server 2.12.0, Creator Tools 0.23.1
 - Summary: On Windows, `bds_run.py tests/fixtures/addon --version 1.26.71.1 --download` with the fixture on `@minecraft/server` 2.12.0 started in 5.3 s and `scriptevent fixture:selftest` returned PASS; the example (given-jar, rebuilt on 2.12.0) passed all 11 `[MWTEST]` markers with no script errors. `mw_check.py examples/given-jar --mct-npx` on `@minecraft/creator-tools@0.23.1` exited 0 with 0 errors; the COMJSON uv_anim false positive of 0.20.0 is gone, FORMATVER and UNLINK noise remain. Pins moved: BDS default 1.26.71.1, mct 0.23.1, fixtures and example 2.12.0.

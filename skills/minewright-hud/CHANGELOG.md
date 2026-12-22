@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-1 · 2026-12-21 · Step 5 covers the data-driven forms
+- because: R-20261221-1
+- files: SKILL.md (Step 5: forms and menus), RESEARCH.md (Current understanding, Search plan), evergreen.json (volatile claim)
+- Names `CustomForm`, `MessageBox` and the typed observables, when to prefer them, the `UserBusy` result and the `Observable` import trap. Suite re-run owed.
+
 ### C-20261106-1 · 2026-11-06 · hud_screen.json sample version says 1.26.60
 - because: R-20261106-1
 - files: SKILL.md (JSON UI)
