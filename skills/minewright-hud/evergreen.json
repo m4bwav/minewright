@@ -98,15 +98,15 @@
     "learnings": 6,
     "changes": 3,
     "research": 15,
-    "tests": 2
+    "tests": 3
   },
   "consolidate_every": 25,
   "tests": {
-    "last_run": "2026-10-27T20:23",
-    "harness": "claude -p headless (Claude Code 2.1.281), one run per case",
-    "env": "Windows dev machine",
-    "cases": 6,
-    "passed": 6,
+    "last_run": "2026-12-21T19:45",
+    "harness": "claude -p A/B (Sonnet)",
+    "env": "windows",
+    "cases": 21,
+    "passed": 21,
     "failed": 0,
     "failing": [],
     "last_failure": null,

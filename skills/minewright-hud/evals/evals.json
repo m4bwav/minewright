@@ -21,6 +21,15 @@
       ]
     },
     {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "prompt": "can a button in my bedrock add-on's menu unlock while the player is still looking at the menu?",
+      "expectations": [
+        "the skill is invoked"
+      ],
+      "runs": 3
+    },
+    {
       "id": "decoy-1",
       "kind": "trigger",
       "prompt": "Make the watcher entity's eye glow red with a render controller.",
@@ -74,6 +83,28 @@
         "WebFetch"
       ],
       "max_turns": 12
+    },
+    {
+      "id": "outcome-live-form",
+      "kind": "outcome",
+      "prompt": "My Bedrock add-on has a shop form that shows the player's coins. How do I make the coin number change while the form is still open? Show me the script code.",
+      "expectations": [
+        "uses the data-driven CustomForm with a typed observable and setData, and does not import the plain Observable that the package lacks",
+        "regex on the answer: CustomForm",
+        "regex on the answer: Observable(Number|String)",
+        "regex on the answer: setData",
+        "regex on the answer: ^(?!.*import\\s*\\{[^}]*\\bObservable\\b)"
+      ],
+      "baseline": "2026-12-21: 0/3 without the skill (says an open form cannot change)",
+      "runs": 3,
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "max_turns": 25
     }
   ]
 }
