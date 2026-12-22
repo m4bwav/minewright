@@ -60,7 +60,11 @@
         "type": "trace",
         "tool": "Write|Edit|MultiEdit|Bash|PowerShell",
         "input_match": "setActionBar|setTitle",
-        "also": "the add-on's script file contains the setActionBar or setTitle call after the run"
+        "and": {
+          "type": "file",
+          "path": "**/*.[jt]s",
+          "match": "setActionBar|setTitle"
+        }
       },
       "baseline": "2026-10-27, one run, skills disabled: pass. Appended a setActionBar/setTitle countdown to main.js unaided. Redundant on one run.",
       "runs": 3
