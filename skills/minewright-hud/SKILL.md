@@ -60,7 +60,11 @@ There is no JSON UI control that renders an item by id (the hotbar uses a hard-c
 
 ## Step 5: forms and menus
 
-`@minecraft/server-ui` (`ActionFormData`, `MessageFormData`, `ModalFormData`) shows dialogs that take over the screen and wait for an answer. Good for settings, choices and confirmations an operator opens; wrong for anything that must stay visible while playing. Stable version: see minewright-project.
+`@minecraft/server-ui` shows dialogs that take over the screen and wait for an answer. Good for settings, choices and confirmations an operator opens; wrong for anything that must stay visible while playing. Stable version: see minewright-project. Two families, both stable:
+
+- Static: `ActionFormData`, `MessageFormData`, `ModalFormData`, shown with `.show(player)`. The content is fixed until the form is reopened.
+- Data-driven (DDUI, stable since 2.1.0): `new CustomForm(player, title)` and `new MessageBox(player, title)`, shown with `.show()`. Prefer these when the content must change while the form is open (a live score, a button that unlocks): pass an `ObservableString`, `ObservableNumber` or `ObservableBoolean` and call `setData()`; `clientWritable: true` lets the player's input write back. Button callbacks run at once and the form stays open, so call `close()` when it should not. `show()` resolves with `UserBusy` when another screen is open: tell the player or retry. Stop any interval that feeds an observable when `show()` settles. 2.4.0 adds `multiButtonRow` (up to three buttons) and `button3WithOptions`.
+- Microsoft's DDUI guide still imports a plain `Observable` in some samples; the stable package exports only the typed classes. `https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/intro-to-ddui`
 
 ## Step 6: verify
 

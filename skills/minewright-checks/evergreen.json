@@ -14,11 +14,11 @@
   "topic": "Checking a Bedrock add-on without the game: JSON, manifests, identifiers, TypeScript, ESLint, Creator Tools validate, unit tests in one JSON report",
   "tier": "fast",
   "interval_days": 3,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-21",
+  "last_checked": "2026-12-21",
+  "next_due": "2026-12-24",
   "verify_at_use": false,
   "volatile_claims": [
-    "@minecraft/creator-tools 0.20.0 and its validate flags (-i, --json, --force, -o)",
+    "@minecraft/creator-tools 0.23.1 and its validate flags (-i, --json, --force, -o)",
     "Creator Tools needs Node 22+",
     "Blockception schemas release v1.21.73-0"
   ],
@@ -59,12 +59,18 @@
       "date": "2026-12-18",
       "m": 0.3,
       "interval_after": 3
+    },
+    {
+      "date": "2026-12-21",
+      "m": 0.05,
+      "interval_after": 3,
+      "note": "quiet: Creator Tools 0.23.1 still latest, 0.20.1 backport; cost: searches 1 · fetches 4 · tool calls 3"
     }
   ],
   "counts": {
     "learnings": 6,
     "changes": 3,
-    "research": 9,
+    "research": 10,
     "tests": 4
   },
   "consolidate_every": 25,

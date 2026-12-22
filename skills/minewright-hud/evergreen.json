@@ -14,13 +14,13 @@
   "topic": "Bedrock HUD and UI for add-ons: JSON UI hud_screen, Ore UI risk, title and actionbar patterns, animations, item textures, server-ui forms, vanilla fallback",
   "tier": "fast",
   "interval_days": 3,
-  "last_checked": "2026-12-18",
-  "next_due": "2026-12-21",
+  "last_checked": "2026-12-21",
+  "next_due": "2026-12-24",
   "verify_at_use": false,
   "volatile_claims": [
     "hud_screen.json is still JSON UI",
     "Ore UI migration status (hotbar selector moved)",
-    "@minecraft/server-ui stable 2.3.0 (Learn says 2.2.0)",
+    "@minecraft/server-ui stable 2.4.0; CustomForm and MessageBox (DDUI) stable since 2.1.0",
     "no item-render-by-id control",
     "custom glyphs unofficial"
   ],
@@ -28,7 +28,7 @@
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 0,
+    "pinned_min": 1,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -86,12 +86,18 @@
       "m": 0.05,
       "interval_after": 3,
       "note": "quiet: hud_screen.json unchanged in 1.26.70; cost: searches 1 · fetches 0 · tool calls 3"
+    },
+    {
+      "date": "2026-12-21",
+      "m": 0.4,
+      "interval_after": 3,
+      "note": "data-driven forms (CustomForm, MessageBox) stable since server-ui 2.1.0, added to Step 5; HUD layer quiet; cost: searches 2 · fetches 11 · tool calls 8"
     }
   ],
   "counts": {
     "learnings": 6,
     "changes": 3,
-    "research": 14,
+    "research": 15,
     "tests": 2
   },
   "consolidate_every": 25,
