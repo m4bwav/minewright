@@ -53,7 +53,7 @@ Best sources: Mojang/bedrock-samples, wiki.bedrock.dev, Microsoft Learn. Noisy: 
 Newest first. One entry per material finding. `Track` is subject, tooling, practice, or testing.
 
 ### R-20261222-1 · 2026-12-22 · Quiet; HUD facts move with the game release
-- Summary: One day after the last pass nothing moved: `@minecraft/server-ui` 2.4.0 is still stable, bedrock-samples has no commit since v1.26.70.3 (2026-12-08), bedrock-wiki none since 12-13. Stable releases came on 2026-09-15, 10-27 and 12-08, so the next check belongs to the day after the next one, expected around 2027-01-19. Tooling, practice and testing: nothing new.
+- Summary: One day after the last pass nothing moved: `@minecraft/server-ui` 2.4.0 is still stable, bedrock-samples has no commit since v1.26.70.3 (2026-12-08), bedrock-wiki none since 12-13. `resource_pack/ui/hud_screen.json` is byte-identical in v1.26.60.5 and v1.26.70.3 (same blob), so an override written for one fits the other. Stable releases came on 2026-09-15, 10-27 and 12-08, so the next check belongs to the day after the next one, expected around 2027-01-19. Tooling, practice and testing: nothing new.
 - Track: subject, tooling, practice, testing
 - Sources: https://registry.npmjs.org/@minecraft/server-ui, https://github.com/Mojang/bedrock-samples/commits/main, https://github.com/Bedrock-OSS/bedrock-wiki/commits/main
 - Magnitude: 0.05
