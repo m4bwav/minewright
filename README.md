@@ -64,6 +64,8 @@ New to this? Start with [Getting started](https://github.com/m4bwav/minewright/w
     /plugin marketplace add m4bwav/minewright
     /plugin install minewright@minewright
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/minewright`.
+
 **GitHub Copilot** (Copilot CLI and VS Code), **Codex**, **Cursor** and other agents that read Agent Skills:
 clone the repository somewhere stable and link each folder under `skills/` into the agent's skills directory.
 
