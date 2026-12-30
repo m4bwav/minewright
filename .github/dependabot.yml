@@ -12,3 +12,6 @@ updates:
     # @minecraft/* versions must match the manifest and the game; bump them by hand with a RESEARCH entry.
     ignore:
       - dependency-name: "@minecraft/*"
+      # typescript-eslint 8 accepts typescript below 6.1.0; drop this when it takes 7.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
